@@ -1,35 +1,35 @@
 import axios from "axios";
 import { Kontak } from "../types";
 
-const BASE_URL = "https://contact.herokuapp.com/contact";
+const BASE_URL = "https://randomuser.me/api";
 
 const api = axios.create({
   baseURL: BASE_URL,
   headers: { "Content-Type": "application/json" },
 });
 
+const mapKeKontak = (user: any): Kontak => ({
+  id: user.login.uuid,
+  nama: `${user.name.first} ${user.name.last}`,
+  email: user.email,
+  telepon: user.phone,
+  foto: user.picture.large,
+  alamat: `${user.location.street.name} ${user.location.street.number}, ${user.location.city}, ${user.location.country}`,
+  gender: user.gender,
+  nat: user.nat,
+  username: user.login.username,
+  umur: user.dob.age,
+});
+
 export const apiKontak = {
   ambilSemua: async (): Promise<Kontak[]> => {
-    const res = await api.get("/");
-    return res.data;
+    const res = await api.get("/?results=30");
+    return res.data.results.map(mapKeKontak);
   },
 
-  ambilSatu: async (id: string): Promise<Kontak> => {
-    const res = await api.get(`/${id}`);
-    return res.data;
+  ambilSatu: async (_id: string): Promise<Kontak> => {
+    const res = await api.get("/?results=1");
+    return mapKeKontak(res.data.results[0]);
   },
 
-  buat: async (data: Omit<Kontak, "id">): Promise<Kontak> => {
-    const res = await api.post("/", data);
-    return res.data;
-  },
-
-  perbarui: async (id: string, data: Partial<Kontak>): Promise<Kontak> => {
-    const res = await api.put(`/${id}`, data);
-    return res.data;
-  },
-
-  hapus: async (id: string): Promise<void> => {
-    await api.delete(`/${id}`);
-  },
 };

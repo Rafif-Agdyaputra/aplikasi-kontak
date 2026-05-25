@@ -3,12 +3,10 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
 import { ambilSatuKontak, hapusKontak, perbaruiKontak } from "@/lib/store/kontakSlice";
-import KontakForm from "@/components/KontakForm";
-import ModalHapus from "@/components/ModalHapus";
 import { Kontak } from "@/lib/types";
 import {
-  ArrowLeft, Phone, Mail, MapPin, Pencil, Trash2,
-  Loader2, AlertCircle, X, Check
+  ArrowLeft, Phone, Mail, MapPin,
+  Loader2, AlertCircle,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -92,17 +90,7 @@ export default function HalamanDetailKontak() {
         </h1>
       </div>
 
-      {/* Success toast */}
-      {pesanBerhasil && (
-        <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 text-sm px-4 py-2.5 rounded-xl mb-4 animate-fadeIn">
-          <Check size={16} />
-          {pesanBerhasil}
-        </div>
-      )}
-
-      {!modeEdit ? (
-        // View mode
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+      <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
           {/* Profile section */}
           <div className="p-6 border-b border-gray-100">
             <div className="flex items-center gap-4">
@@ -118,7 +106,6 @@ export default function HalamanDetailKontak() {
             </div>
           </div>
 
-          {/* Detail rows */}
           <div className="divide-y divide-gray-100">
             {kontakDipilih.email && (
               <div className="flex items-center gap-3 px-6 py-4">
@@ -143,52 +130,7 @@ export default function HalamanDetailKontak() {
               </div>
             )}
           </div>
-
-          {/* Actions */}
-          <div className="flex gap-2 p-4 border-t border-gray-100">
-            <button
-              onClick={() => setModeEdit(true)}
-              className="flex-1 flex items-center justify-center gap-2 border border-gray-300 text-gray-700 hover:bg-gray-50 py-2.5 rounded-lg text-sm font-medium transition-colors"
-            >
-              <Pencil size={15} /> Edit
-            </button>
-            <button
-              onClick={() => setShowModal(true)}
-              className="flex-1 flex items-center justify-center gap-2 border border-red-200 text-red-600 hover:bg-red-50 py-2.5 rounded-lg text-sm font-medium transition-colors"
-            >
-              <Trash2 size={15} /> Hapus
-            </button>
-          </div>
         </div>
-      ) : (
-        // Edit mode
-        <div className="bg-white border border-gray-200 rounded-2xl p-5">
-          <div className="flex items-center justify-between mb-4">
-            <p className="text-sm text-gray-500">Ubah informasi kontak</p>
-            <button
-              onClick={() => setModeEdit(false)}
-              className="text-gray-400 hover:text-gray-600"
-            >
-              <X size={18} />
-            </button>
-          </div>
-          <KontakForm
-            initialData={kontakDipilih}
-            onSubmit={handlePerbarui}
-            sedangMemuat={sedangMemuat}
-            labelTombol="Perbarui Kontak"
-          />
-        </div>
-      )}
-
-      {showModal && (
-        <ModalHapus
-          nama={kontakDipilih.nama}
-          onKonfirmasi={handleHapus}
-          onBatal={() => setShowModal(false)}
-          sedangMemuat={sedangMemuat}
-        />
-      )}
     </div>
   );
 }

@@ -30,7 +30,6 @@ export default function HalamanKontak() {
 
   return (
     <div>
-      {/* Header */}
       <div className="mb-4">
         <h1 className="text-xl font-bold text-gray-900">Daftar Kontak</h1>
         <p className="text-sm text-gray-500 mt-0.5">
@@ -38,7 +37,6 @@ export default function HalamanKontak() {
         </p>
       </div>
 
-      {/* Search */}
       <div className="relative mb-5">
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
         <input
@@ -50,7 +48,6 @@ export default function HalamanKontak() {
         />
       </div>
 
-      {/* States */}
       {sedangMemuat && (
         <div className="flex items-center justify-center py-16 gap-2 text-gray-400">
           <Loader2 size={20} className="animate-spin" />
